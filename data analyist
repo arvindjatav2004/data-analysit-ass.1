@@ -1,0 +1,66 @@
+# Assignment 1 - Data Analytics
+# Python Dictionary Concepts
+
+print("----- Question 1 -----")
+print("Why dictionary keys must be immutable?")
+
+# Valid key (tuple - immutable)
+d = {(1, 2): "Valid Key"}
+print("Dictionary with tuple key:", d)
+
+print("Keys must be immutable because dictionary uses hashing.\n")
+
+
+print("----- Question 2 -----")
+print("Frequency of elements")
+
+elements = [1, 2, 2, 3, 3, 3, 4]
+frequency = {}
+
+for item in elements:
+    frequency[item] = frequency.get(item, 0) + 1
+
+print("Frequency:", frequency)
+print()
+
+
+print("----- Question 3 -----")
+print("Difference between dict.get() and dict[key]")
+
+student = {"name": "Arvind"}
+
+print("Using get():", student.get("age", "Not Available"))
+
+try:
+    print("Using []:", student["age"])
+except KeyError:
+    print("Using [] gives KeyError if key not found")
+
+print()
+
+
+print("----- Question 4 -----")
+print("Merge two dictionaries (keep larger value)")
+
+dict1 = {"a": 10, "b": 20}
+dict2 = {"b": 30, "c": 40}
+
+merged = dict1.copy()
+
+for key, value in dict2.items():
+    if key in merged:
+        merged[key] = max(merged[key], value)
+    else:
+        merged[key] = value
+
+print("Merged Dictionary:", merged)
+print()
+
+
+print("----- Question 5 -----")
+print("Dictionary comprehension (odd numbers cubes)")
+
+numbers = [1, 2, 3, 4, 5, 6, 7]
+result = {num: num**3 for num in numbers if num % 2 != 0}
+
+print("Result:", result)
